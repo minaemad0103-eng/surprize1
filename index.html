@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #ff9ecf, #ffc1e3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        overflow: hidden;
+        text-align: center;
+        color: white;
+      }
+      .container {
+        padding: 30px;
+        position: relative;
+        z-index: 1;
+      }
+      h1 {
+        font-size: 42px;
+        margin-bottom: 10px;
+      }
+      p {
+        font-size: 18px;
+        margin-bottom: 25px;
+      }
+      .boxes {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+      }
+      .box {
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(10px);
+        padding: 20px;
+        border-radius: 20px;
+        width: 90px;
+      }
+      .box h2 {
+        font-size: 24px;
+      }
+      .box span {
+        font-size: 14px;
+      }
+      .btn {
+        background: white;
+        color: #ff4fa3;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .btn:hover {
+        transform: scale(1.1);
+      }
+      .card {
+        background: white;
+        color: #ff4fa3;
+        padding: 20px;
+        border-radius: 20px;
+        max-width: 450px;
+        margin: 20px auto 0;
+        display: none;
+      }
+      .images {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 15px;
+      }
+      .images img {
+        width: 100px;
+        border-radius: 15px;
+        object-fit: cover;
+        animation: pop 1s ease-in-out infinite alternate;
+      }
+      @keyframes pop {
+        0% {
+          transform: scale(0.9);
+        }
+        100% {
+          transform: scale(1.1);
+        }
+      }
+      .hearts::before,
+      .hearts::after {
+        content: "💖 💖 💖 💖 💖 💖";
+        position: fixed;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: float 12s linear infinite;
+        opacity: 0.2;
+        font-size: 24px;
+      }
+      @keyframes float {
+        from {
+          top: 100%;
+        }
+        to {
+          top: -10%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="hearts"></div>
+      <h1>Happy Birthday 💖</h1>
+      <p>لأجمل حد في حياتي 🌸</p>
+
+      <div id="countdown" class="boxes">
+        <div class="box">
+          <h2 id="days">0</h2>
+          <span>Days</span>
+        </div>
+        <div class="box">
+          <h2 id="hours">0</h2>
+          <span>Hours</span>
+        </div>
+        <div class="box">
+          <h2 id="minutes">0</h2>
+          <span>Minutes</span>
+        </div>
+        <div class="box">
+          <h2 id="seconds">0</h2>
+          <span>Seconds</span>
+        </div>
+      </div>
+
+      <button id="openBtn" class="btn" disabled>افتحي الرسالة 💌</button>
+
+      <div class="card" id="message">
+        <audio id="bgMusic" src="music.mp3" loop></audio>
+        <p id="typedText"></p>
+        <div class="images">
+          <img src="her1.jpg" alt="Her1" />
+          <img src="her2.jpg" alt="Her2" />
+          <img src="her3.jpg" alt="Her3" />
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // تاريخ عيد ميلادها
+      const targetDate = new Date("2026-03-15T00:00:00");
+
+      // عناصر الصفحة
+      const daysEl = document.getElementById("days");
+      const hoursEl = document.getElementById("hours");
+      const minutesEl = document.getElementById("minutes");
+      const secondsEl = document.getElementById("seconds");
+      const openBtn = document.getElementById("openBtn");
+      const message = document.getElementById("message");
+      const typedTextEl = document.getElementById("typedText");
+      const messageText =
+        "وانهردة يوم مميز عشان هو اليوم اللي اتولد فيه شخص جميل وخفيف كدة و اتمني السنة الجديدة في حياتك تبقي مليانة فرح وراحة وتحققي فيها كل اللي نفسك فيه , يمكن احنا مبنتكلمش كتير بس بجد انا بحب الكلام معاكي وببقي مبسوط لما بتكوني موجودة في يومي وجودك حتي لو بكملة بسيطة بيفرق معايا وعملتلك الموقع ده كهدية بسيطة يمكن متكونش حاجة كبيرة بس عملته من قلبي عشان افرحك في يومك.✨";
+      // العد التنازلي
+      let countdownInterval = setInterval(() => {
+        const now = new Date();
+        const diff = targetDate - now;
+        if (diff <= 0) {
+          clearInterval(countdownInterval);
+          daysEl.textContent =
+            hoursEl.textContent =
+            minutesEl.textContent =
+            secondsEl.textContent =
+              0;
+          openBtn.disabled = false; // تفعيل الزر
+        } else {
+          daysEl.textContent = Math.ceil(diff / (1000 * 60 * 60 * 24)); // ceil لتقريب للأعلى للأيام الصحيحة
+          hoursEl.textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
+          minutesEl.textContent = Math.floor((diff / (1000 * 60)) % 60);
+          secondsEl.textContent = Math.floor((diff / 1000) % 60);
+        }
+      }, 1000);
+
+      // فتح الرسالة + الصوت + typing effect
+      openBtn.addEventListener("click", () => {
+        openBtn.style.display = "none";
+        message.style.display = "block";
+
+        // تشغيل الموسيقى بعد الضغط
+        const music = document.getElementById("bgMusic");
+        music.play().catch((err) => console.log("الصوت محتاج تفاعل:", err));
+
+        // typing effect
+        let i = 0;
+        const interval = setInterval(() => {
+          typedTextEl.textContent = messageText.slice(0, i);
+          i++;
+          if (i > messageText.length) clearInterval(interval);
+        }, 35);
+      });
+    </script>
+  </body>
+</html>
